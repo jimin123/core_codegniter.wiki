@@ -6,7 +6,7 @@ routers.php
 
 config.php
 
-= $config['base_url'] = 'http://localhost/core_codeigniter' =
+#+BEGIN_EXAMPLE $config['base_url'] = 'http://localhost/core_codeigniter' #+END_EXAMPLE
 
 config/autoload.php
 
@@ -28,9 +28,11 @@ as
 
 by file: .htaccess (the same level directory with application)
 
-= <IfModule mod_rewrite.c>
+#+BEGIN_QUOTE
+<IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php/$1 [L] 
-</IfModule> =
+</IfModule> 
+#+END_QUOTE
