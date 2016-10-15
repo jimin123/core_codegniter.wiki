@@ -1,0 +1,7 @@
+## join
+#+BEGIN_EXAMPLE
+$this->db->select('*');
+$this->db->from('blogs');
+$this->db->join('comments', 'comments.id = blogs.id');
+$query = $this->db->get();
+#+END_EXAMPLE
