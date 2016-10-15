@@ -1,7 +1,7 @@
 * Clone source
 ** Config
-
-$route['default_controller'] = 'home'; // home controller
+*routers.php*
+//$route['default_controller'] = 'home'; // home controller
 config.php
 
 $config['base_url'] = 'http://localhost/core_codeigniter'
