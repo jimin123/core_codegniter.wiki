@@ -1,4 +1,4 @@
-routers.php
+
 
 $route['default_controller'] = 'home'; // home controller
 config.php
