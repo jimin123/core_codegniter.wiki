@@ -6,10 +6,31 @@ routers.php
 
 config.php
 
-$config['base_url'] = 'http://localhost/core_codeigniter'
+=$config['base_url'] = 'http://localhost/core_codeigniter'=
+
 config/autoload.php
 
-$autoload['helper'] = array('url');
+=$autoload['helper'] = array('url');=
+
 use
 
-<?=base_url('front-end/css/bootstrap.min.css');?>
+=<?=base_url('front-end/css/bootstrap.min.css');?>=
+
+** Custom url
+
+example
+
+=http://localhost/core_codeigniter/index.php/welcome=
+
+as
+
+=http://localhost/core_codeigniter/welcome=
+
+by file: .htaccess (the same level directory with application)
+
+=<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php/$1 [L] 
+</IfModule>=
