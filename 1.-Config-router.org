@@ -1,33 +1,31 @@
 * Clone source
 ** Config
 routers.php
-
-=$route['default_controller'] = 'home'; // home controller=
-
+#+BEGIN_EXAMPLE
+$route['default_controller'] = 'home'; // home controller
+#+END_EXAMPLE
 config.php
-
 #+BEGIN_EXAMPLE
  $config['base_url'] = 'http://localhost/core_codeigniter' 
 #+END_EXAMPLE
-
 config/autoload.php
-
+#+BEGIN_EXAMPLE
 =$autoload['helper'] = array('url');=
-
+#+END_EXAMPLE
 use
-
+#+BEGIN_EXAMPLE
 =<?=base_url('front-end/css/bootstrap.min.css');?>=
-
+#+END_EXAMPLE
 ** Custom url
 
 example
-
+#+BEGIN_EXAMPLE
 =http://localhost/core_codeigniter/index.php/welcome=
-
+#+END_EXAMPLE
 as
-
+#+BEGIN_EXAMPLE
 =http://localhost/core_codeigniter/welcome=
-
+#+END_EXAMPLE
 by file: .htaccess (the same level directory with application)
 
 #+BEGIN_EXAMPLE
