@@ -6,7 +6,7 @@ routers.php
 
 config.php
 
-#+BEGIN_EXAMPLE $config['base_url'] = 'http://localhost/core_codeigniter' #+END_EXAMPLE
+ $config['base_url'] = 'http://localhost/core_codeigniter' 
 
 config/autoload.php
 
