@@ -1,10 +1,10 @@
-** ** Config
+** Config
 #+BEGIN_EXAMPLE
 $config['migration_enabled'] = TRUE;
 $config['migration_auto_latest'] = TRUE;
 $config['migration_version'] = 20160921222000;
 #+END_EXAMPLE
-** ** Code file migration
+** Code file migration
 applycation/migrations/20121031100537_add_blog.php
 
 <?php
@@ -41,7 +41,7 @@ class Migration_Add_blog extends CI_Migration {
     }
 }
 #+END_EXAMPLE
-** ** Code tool migration
+** Code tool migration
 application/controllers/tools/Migrate.php
 <?php
 #+BEGIN_EXAMPLE
@@ -58,7 +58,7 @@ class Migrate extends CI_Controller
     }
 }
 #+END_EXAMPLE
-** ** run
+** run
 #+BEGIN_EXAMPLE
 http://localhost/core_codeigniter/tools/migrate
 #+BEGIN_EXAMPLE
