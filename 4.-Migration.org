@@ -1,0 +1,62 @@
+** ** Config
+#+BEGIN_EXAMPLE
+$config['migration_enabled'] = TRUE;
+$config['migration_auto_latest'] = TRUE;
+$config['migration_version'] = 20160921222000;
+#+END_EXAMPLE
+** ** Code file migration
+applycation/migrations/20121031100537_add_blog.php
+
+<?php
+#+BEGIN_EXAMPLE
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+class Migration_Add_blog extends CI_Migration {
+
+    public function up()
+    {
+        $this->dbforge->add_field(array(
+            'blog_id' => array(
+                'type' => 'INT',
+                'constraint' => 5,
+                'unsigned' => TRUE,
+                'auto_increment' => TRUE
+            ),
+            'blog_title' => array(
+                'type' => 'VARCHAR',
+                'constraint' => '100',
+            ),
+            'blog_description' => array(
+                'type' => 'TEXT',
+                'null' => TRUE,
+            ),
+        ));
+        $this->dbforge->add_key('blog_id', TRUE);
+        $this->dbforge->create_table('blog');
+    }
+
+    public function down()
+    {
+        $this->dbforge->drop_table('blog');
+    }
+}
+#+BEGIN_EXAMPLE
+** ** Code tool migration
+application/controllers/tools/Migrate.php
+<?php
+#+BEGIN_EXAMPLE
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+class Migrate extends CI_Controller 
+{
+    public function index() {
+        $this->load->library('migration');
+
+        if ($this->migration->current() === FALSE) {
+            show_error($this->migration->error_string());
+        }
+    }
+}
+#+#+END_EXAMPLE
+** ** run
+http://localhost/core_codeigniter/tools/migrate
