@@ -40,7 +40,7 @@ class Migration_Add_blog extends CI_Migration {
         $this->dbforge->drop_table('blog');
     }
 }
-#+BEGIN_EXAMPLE
+#+END_EXAMPLE
 ** ** Code tool migration
 application/controllers/tools/Migrate.php
 <?php
@@ -57,6 +57,8 @@ class Migrate extends CI_Controller
         }
     }
 }
-#+#+END_EXAMPLE
+#+END_EXAMPLE
 ** ** run
+#+BEGIN_EXAMPLE
 http://localhost/core_codeigniter/tools/migrate
+#+BEGIN_EXAMPLE
