@@ -74,3 +74,5 @@ function up()
            $this->dbforge->add_column('tbl_group', $fields);
         }
 #+END_EXAMPLE
+
+** Document : Database Forge Class
