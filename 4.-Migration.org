@@ -62,3 +62,14 @@ class Migrate extends CI_Controller
 #+BEGIN_EXAMPLE
 http://localhost/core_codeigniter/tools/migrate
 #+BEGIN_EXAMPLE
+
+** Add_column
+function up()
+        {
+           $fields = array(
+                'preferences' => array('type' => 'TEXT')
+            );
+     
+           $this->dbforge->add_column('tbl_group', $fields);
+            // $this->dbforge->create_table('tbl_group');
+        }
