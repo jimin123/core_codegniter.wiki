@@ -61,9 +61,10 @@ class Migrate extends CI_Controller
 ** run
 #+BEGIN_EXAMPLE
 http://localhost/core_codeigniter/tools/migrate
-#+BEGIN_EXAMPLE
+#+END_EXAMPLE
 
 ** Add_column
+#+BEGIN_EXAMPLE
 function up()
         {
            $fields = array(
@@ -71,5 +72,5 @@ function up()
             );
      
            $this->dbforge->add_column('tbl_group', $fields);
-            // $this->dbforge->create_table('tbl_group');
         }
+#+END_EXAMPLE
