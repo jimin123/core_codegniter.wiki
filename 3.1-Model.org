@@ -1,7 +1,164 @@
-** join 
+** $this->db->join()
 #+BEGIN_EXAMPLE
 $this->db->select('*');
 $this->db->from('blogs');
 $this->db->join('comments', 'comments.id = blogs.id');
 $query = $this->db->get();
+#+END_EXAMPLE
+
+** $this->db->where()
+#+BEGIN_EXAMPLE
+$this->db->where('name', $name); // Produces: WHERE name = 'Joe'
+
+$this->db->where('name !=', $name);
+$this->db->where('id <', $id); // Produces: WHERE name != 'Joe' AND id < 45
+
+$array = array('name !=' => $name, 'id <' => $id, 'date >' => $date);
+$this->db->where($array);
+
+$where = "name='Joe' AND status='boss' OR status='active'";
+$this->db->where($where);
+#+END_EXAMPLE
+
+** $this->db->like()
+#+BEGIN_EXAMPLE
+$this->db->like('title', 'match');
+// Produces: WHERE `title` LIKE '%match%' ESCAPE '!'
+
+$this->db->like('title', 'match', 'before');    // Produces: WHERE `title` LIKE '%match' ESCAPE '!'
+$this->db->like('title', 'match', 'after');     // Produces: WHERE `title` LIKE 'match%' ESCAPE '!'
+
+$array = array('title' => $match, 'page1' => $match, 'page2' => $match);
+$this->db->like($array);
+// WHERE `title` LIKE '%match%' ESCAPE '!' AND  `page1` LIKE '%match%' ESCAPE '!' AND  `page2` LIKE '%match%' ESCAPE '!'
+#+END_EXAMPLE
+
+* $this->db->group_by()
+#+BEGIN_EXAMPLE
+$this->db->group_by("title"); // Produces: GROUP BY title
+
+$this->db->group_by(array("title", "date"));  // Produces: GROUP BY title, date
+#+END_EXAMPLE
+
+* $this->db->distinct()
+#+BEGIN_EXAMPLE
+$this->db->distinct();
+$this->db->get('table'); // Produces: SELECT DISTINCT * FROM table
+#+END_EXAMPLE
+
+** $this->db->having()
+#+BEGIN_EXAMPLE
+$this->db->having('user_id = 45');  // Produces: HAVING user_id = 45
+$this->db->having('user_id',  45);  // Produces: HAVING user_id = 45
+
+$this->db->having(array('title =' => 'My Title', 'id <' => $id));
+#+END_EXAMPLE
+
+** $this->db->order_by()
+#+BEGIN_EXAMPLE
+$this->db->order_by('title', 'DESC');
+// Produces: ORDER BY `title` DESC
+
+$this->db->order_by('title DESC, name ASC');
+// Produces: ORDER BY `title` DESC, `name` ASC
+
+$this->db->order_by('title', 'RANDOM');
+// Produces: ORDER BY RAND()
+
+$this->db->order_by(42, 'RANDOM');
+// Produces: ORDER BY RAND(42)
+#+END_EXAMPLE
+
+** $this->db->limit()
+#+BEGIN_EXAMPLE
+$this->db->limit(10, 20);  // Produces: LIMIT 20, 10 (in MySQL.  Other databases have slightly different syntax)
+#+END_EXAMPLE
+
+* $this->db->count_all_results()
+#+BEGIN_EXAMPLE
+echo $this->db->count_all_results('my_table');  // Produces an integer, like 25
+$this->db->like('title', 'match');
+$this->db->from('my_table');
+echo $this->db->count_all_results(); // Produces an integer, like 17
+
+echo $this->db->count_all_results('my_table', FALSE);//However, this method also resets any field values that you may have passed to select(). If you need to keep them, you can pass FALSE as the second parameter:
+#+END_EXAMPLE
+
+* $this->db->count_all()
+#+BEGIN_EXAMPLE
+echo $this->db->count_all('my_table');  // Produces an integer, like 25
+#+END_EXAMPLE
+
+* Query grouping
+#+BEGIN_EXAMPLE
+$this->db->select('*')->from('my_table')
+        ->group_start()
+                ->where('a', 'a')
+                ->or_group_start()
+                        ->where('b', 'b')
+                        ->where('c', 'c')
+                ->group_end()
+        ->group_end()
+        ->where('d', 'd')
+->get();
+
+// Generates:
+// SELECT * FROM (`my_table`) WHERE ( `a` = 'a' OR ( `b` = 'b' AND `c` = 'c' ) ) AND `d` = 'd'
+#+END_EXAMPLE
+
+* $this->db->insert()
+#+BEGIN_EXAMPLE
+$data = array(
+        'title' => 'My title',
+        'name' => 'My Name',
+        'date' => 'My date'
+);
+
+$this->db->insert('mytable', $data); //return oject or array()
+// Produces: INSERT INTO mytable (title, name, date) VALUES ('My title', 'My name', 'My date')
+#+END_EXAMPLE
+
+* $this->db->get_compiled_insert() //the sam $this->db->insert but it's return string
+#+BEGIN_EXAMPLE
+$data = array(
+        'title' => 'My title',
+        'name'  => 'My Name',
+        'date'  => 'My date'
+);
+
+$sql = $this->db->set($data)->get_compiled_insert('mytable');
+echo $sql;
+// Produces string: INSERT INTO mytable (`title`, `name`, `date`) VALUES ('My title', 'My name', 'My date')
+#+END_EXAMPLE
+
+* $this->db->insert_batch()
+#+BEGIN_EXAMPLE
+$data = array(
+        array(
+                'title' => 'My title',
+                'name' => 'My Name',
+                'date' => 'My date'
+        ),
+        array(
+                'title' => 'Another title',
+                'name' => 'Another Name',
+                'date' => 'Another date'
+        )
+);
+
+$this->db->insert_batch('mytable', $data);
+// Produces: INSERT INTO mytable (title, name, date) VALUES ('My title', 'My name', 'My date'),  ('Another title', 'Another name', 'Another date')
+#+END_EXAMPLE
+
+** $this->db->replace()
+#+BEGIN_EXAMPLE
+$data = array(
+        'title' => 'My title',
+        'name'  => 'My Name',
+        'date'  => 'My date'
+);
+
+$this->db->replace('table', $data);
+
+// Executes: REPLACE INTO mytable (title, name, date) VALUES ('My title', 'My name', 'My date')
 #+END_EXAMPLE
