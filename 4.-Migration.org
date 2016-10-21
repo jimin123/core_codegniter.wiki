@@ -63,7 +63,7 @@ class Migrate extends CI_Controller
 http://localhost/core_codeigniter/tools/migrate
 #+END_EXAMPLE
 
-** Add_column
+** Add_column, Drop_column, Modify_column
 #+BEGIN_EXAMPLE
 function up()
         {
@@ -73,6 +73,40 @@ function up()
      
            $this->dbforge->add_column('tbl_group', $fields);
         }
+
+$this->dbforge->drop_column('table_name', 'column_to_drop');
+
+$fields = array(
+        'old_name' => array(
+                'name' => 'new_name',
+                'type' => 'TEXT',
+        ),
+);
+$this->dbforge->modify_column('table_name', $fields);
+// gives ALTER TABLE table_name CHANGE old_name new_name TEXT
 #+END_EXAMPLE
 
 ** Document : Database Forge Class
+
+** Creating and Dropping Databases
+#+BEGIN_EXAMPLE
+$this->load->dbforge()
+$this->dbforge->create_database(‘db_name’)
+$this->dbforge->drop_database(‘db_name’)
+#+END_EXAMPLE
+
+** Creating and drop and rename  a table
+#+BEGIN_EXAMPLE
+$this->dbforge->create_table('table_name');
+// gives CREATE TABLE table_name
+
+$attributes = array('ENGINE' => 'InnoDB');
+$this->dbforge->create_table('table_name', FALSE, $attributes);
+// produces: CREATE TABLE `table_name` (...) ENGINE = InnoDB DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci
+
+// Produces: DROP TABLE IF EXISTS table_name
+$this->dbforge->drop_table('table_name',TRUE);
+
+$this->dbforge->rename_table('old_table_name', 'new_table_name');
+// gives ALTER TABLE old_table_name RENAME TO new_table_name
+#+END_EXAMPLE
