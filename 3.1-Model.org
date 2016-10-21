@@ -74,7 +74,7 @@ $this->db->order_by(42, 'RANDOM');
 $this->db->limit(10, 20);  // Produces: LIMIT 20, 10 (in MySQL.  Other databases have slightly different syntax)
 #+END_EXAMPLE
 
-* $this->db->count_all_results()
+** $this->db->count_all_results()
 #+BEGIN_EXAMPLE
 echo $this->db->count_all_results('my_table');  // Produces an integer, like 25
 $this->db->like('title', 'match');
@@ -84,12 +84,12 @@ echo $this->db->count_all_results(); // Produces an integer, like 17
 echo $this->db->count_all_results('my_table', FALSE);//However, this method also resets any field values that you may have passed to select(). If you need to keep them, you can pass FALSE as the second parameter:
 #+END_EXAMPLE
 
-* $this->db->count_all()
+** $this->db->count_all()
 #+BEGIN_EXAMPLE
 echo $this->db->count_all('my_table');  // Produces an integer, like 25
 #+END_EXAMPLE
 
-* Query grouping
+** Query grouping
 #+BEGIN_EXAMPLE
 $this->db->select('*')->from('my_table')
         ->group_start()
@@ -106,7 +106,7 @@ $this->db->select('*')->from('my_table')
 // SELECT * FROM (`my_table`) WHERE ( `a` = 'a' OR ( `b` = 'b' AND `c` = 'c' ) ) AND `d` = 'd'
 #+END_EXAMPLE
 
-* $this->db->insert()
+** $this->db->insert()
 #+BEGIN_EXAMPLE
 $data = array(
         'title' => 'My title',
@@ -118,7 +118,7 @@ $this->db->insert('mytable', $data); //return oject or array()
 // Produces: INSERT INTO mytable (title, name, date) VALUES ('My title', 'My name', 'My date')
 #+END_EXAMPLE
 
-* $this->db->get_compiled_insert() //the sam $this->db->insert but it's return string
+** $this->db->get_compiled_insert() //the sam $this->db->insert but it's return string
 #+BEGIN_EXAMPLE
 $data = array(
         'title' => 'My title',
@@ -131,7 +131,7 @@ echo $sql;
 // Produces string: INSERT INTO mytable (`title`, `name`, `date`) VALUES ('My title', 'My name', 'My date')
 #+END_EXAMPLE
 
-* $this->db->insert_batch()
+** $this->db->insert_batch()
 #+BEGIN_EXAMPLE
 $data = array(
         array(
@@ -162,3 +162,137 @@ $this->db->replace('table', $data);
 
 // Executes: REPLACE INTO mytable (title, name, date) VALUES ('My title', 'My name', 'My date')
 #+END_EXAMPLE
+
+** $this->db->set()
+#+BEGIN_EXAMPLE
+$this->db->set('name', $name);
+$this->db->insert('mytable');  // Produces: INSERT INTO mytable (`name`) VALUES ('{$name}')
+
+$this->db->set('field', 'field+1', FALSE);
+$this->db->where('id', 2);
+$this->db->update('mytable'); // gives UPDATE mytable SET field = field+1 WHERE id = 2
+
+$array = array(
+        'name' => $name,
+        'title' => $title,
+        'status' => $status
+);
+
+$this->db->set($array);
+$this->db->insert('mytable');
+#+END_EXAMPLE
+
+** $this->db->update()
+#+BEGIN_EXAMPLE
+$data = array(
+        'title' => $title,
+        'name' => $name,
+        'date' => $date
+);
+
+$this->db->where('id', $id);
+$this->db->update('mytable', $data);
+// Produces:
+//
+//      UPDATE mytable
+//      SET title = '{$title}', name = '{$name}', date = '{$date}'
+//      WHERE id = $id
+#+END_EXAMPLE
+
+** $this->db->update_batch()
+#+BEGIN_EXAMPLE
+$data = array(
+   array(
+      'title' => 'My title' ,
+      'name' => 'My Name 2' ,
+      'date' => 'My date 2'
+   ),
+   array(
+      'title' => 'Another title' ,
+      'name' => 'Another Name 2' ,
+      'date' => 'Another date 2'
+   )
+);
+
+$this->db->update_batch('mytable', $data, 'title');
+
+// Produces:
+// UPDATE `mytable` SET `name` = CASE
+// WHEN `title` = 'My title' THEN 'My Name 2'
+// WHEN `title` = 'Another title' THEN 'Another Name 2'
+// ELSE `name` END,
+// `date` = CASE
+// WHEN `title` = 'My title' THEN 'My date 2'
+// WHEN `title` = 'Another title' THEN 'Another date 2'
+// ELSE `date` END
+// WHERE `title` IN ('My title','Another title')
+#+END_EXAMPLE
+
+** $this->db->get_compiled_update()
+#+BEGIN_EXAMPLE
+This works exactly the same way as $this->db->get_compiled_insert() except that it produces an UPDATE SQL string instead of an INSERT SQL string.
+#+END_EXAMPLE
+
+** $this->db->delete()
+#+BEGIN_EXAMPLE
+$this->db->delete('mytable', array('id' => $id));  // Produces: // DELETE FROM mytable  // WHERE id = $id
+
+$this->db->where('id', $id);
+$this->db->delete('mytable');
+// Produces:
+// DELETE FROM mytable
+// WHERE id = $id
+
+$tables = array('table1', 'table2', 'table3');
+$this->db->where('id', '5');
+$this->db->delete($tables);
+#+END_EXAMPLE
+
+**$this->db->empty_table()
+#+BEGIN_EXAMPLE
+$this->db->empty_table('mytable'); // Produces: DELETE FROM mytable
+#+END_EXAMPLE
+
+**$this->db->truncate()
+#+BEGIN_EXAMPLE
+$this->db->from('mytable');
+$this->db->truncate();
+
+// or
+
+$this->db->truncate('mytable');
+
+// Produce:
+// TRUNCATE mytable
+#+END_EXAMPLE
+
+**$this->db->get_compiled_delete()
+#+BEGIN_EXAMPLE
+This works exactly the same way as $this->db->get_compiled_insert() except that it produces a DELETE SQL string instead of an INSERT SQL string.
+#+END_EXAMPLE
+
+**$this->db->start_cache()
+**$this->db->stop_cache()
+**$this->db->flush_cache()
+#+BEGIN_EXAMPLE
+$this->db->start_cache();
+$this->db->select('field1');
+$this->db->stop_cache();
+$this->db->get('tablename');
+//Generates: SELECT `field1` FROM (`tablename`)
+
+$this->db->select('field2');
+$this->db->get('tablename');
+//Generates:  SELECT `field1`, `field2` FROM (`tablename`)
+
+$this->db->flush_cache();
+$this->db->select('field2');
+$this->db->get('tablename');
+//Generates:  SELECT `field2` FROM (`tablename`)
+#+END_EXAMPLE
+
+
+
+
+
+
